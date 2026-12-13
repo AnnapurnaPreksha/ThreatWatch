@@ -10,6 +10,14 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+app.use((req, res, next) => {
+    console.log("Request:", req.method, req.url);
+    console.log("Content-Type:", req.headers["content-type"]);
+    console.log("Request Body:", req.body);
+    next();
+});
+
 app.use("/api/auth", authRoutes);
 
 // Test route
