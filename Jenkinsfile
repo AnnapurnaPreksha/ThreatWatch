@@ -36,7 +36,11 @@ pipeline {
 
         stage('Trivy Dependency Scan') {
             steps {
-                 bat '"C:\\Tools\\Trivy\\trivy.exe" --version'
+                 echo 'Scanning backend dependencies for vulnerabilities'
+
+                 dir('backend') {
+                    bat '"C:\\Tools\\Trivy\\trivy.exe" fs --scanners vuln .'
+                 }
              }
         }
     }
