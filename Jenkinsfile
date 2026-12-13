@@ -33,5 +33,11 @@ pipeline {
                 echo 'ThreatWatch basic CI pipeline completed!'
             }
         }
+
+        stage('Trivy Dependency Scan') {
+            steps {
+                 bat '"C:\\Tools\\Trivy\\trivy.exe" --version'
+             }
+        }
     }
 }
