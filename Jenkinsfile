@@ -43,5 +43,21 @@ pipeline {
                  }
              }
         }
+
+
+        stage('Docker Build') {
+            steps {
+                echo 'Building ThreatWatch Docker image'
+                bat 'docker build -t threatwatch-backend:v1 ./backend'
+            }
+        }
+
+        stage('Trivy Docker Image Scan') {
+            steps {
+                echo 'Scanning Docker image for vulnerabilities'
+                bat '"C:\\Tools\\Trivy\\trivy.exe" image threatwatch-backend:v1'
+            }
+        }
+
     }
 }
