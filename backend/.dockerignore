@@ -1,0 +1,7 @@
+
+node_modules
+.env
+.git
+npm-debug.log
+
+<!-- This prevents unnecessary files and your secret .env file from entering the Docker build context. -->
