@@ -39,7 +39,7 @@ pipeline {
                  echo 'Scanning backend dependencies for vulnerabilities'
 
                  dir('backend') {
-                    bat '"C:\\Tools\\Trivy\\trivy.exe" fs --scanners vuln .'
+                    bat '"C:\\Tools\\Trivy\\trivy.exe" fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 .'
                  }
              }
         }
