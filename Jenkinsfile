@@ -65,8 +65,8 @@ stage('Docker Hub Push') {
                 Write-Host "Docker username: $env:DOCKER_USER"
                 Write-Host "Token length: $($env:DOCKER_TOKEN.Length)"
 
-                $env:DOCKER_TOKEN | docker login -u $env:DOCKER_USER --password-stdin
-
+$token = $env:DOCKER_TOKEN.Trim()
+$token | docker login -u $env:DOCKER_USER --password-stdin
                 if ($LASTEXITCODE -ne 0) {
                     exit $LASTEXITCODE
                 }
