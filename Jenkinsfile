@@ -52,12 +52,5 @@ pipeline {
             }
         }
 
-        // stage('Trivy Docker Image Scan') {
-        //     steps {
-        //         echo 'Scanning Docker image for vulnerabilities'
-        //         bat '"C:\\Tools\\Trivy\\trivy.exe" image threatwatch-backend:v1'
-        //     }
-        // }
-
     }
 }
