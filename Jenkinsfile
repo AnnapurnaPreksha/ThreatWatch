@@ -59,12 +59,22 @@ stage('Docker Hub Push') {
             usernameVariable: 'DOCKER_USER',
             passwordVariable: 'DOCKER_TOKEN'
         )]) {
-            bat 'echo %DOCKER_TOKEN%| docker login -u %DOCKER_USER% --password-stdin'
-            bat 'docker push preksha2006/threatwatch-backend:v1'
-            bat 'docker logout'
+            powershell '''
+                $env:DOCKER_TOKEN | docker login -u $env:DOCKER_USER --password-stdin
+                if ($LASTEXITCODE -ne 0) {
+                    exit $LASTEXITCODE
+                }
+
+                docker push preksha2006/threatwatch-backend:v1
+                if ($LASTEXITCODE -ne 0) {
+                    docker logout
+                    exit $LASTEXITCODE
+                }
+
+                docker logout
+            '''
         }
     }
 }
-
     }
 }
