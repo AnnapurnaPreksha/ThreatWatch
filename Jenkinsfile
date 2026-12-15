@@ -48,16 +48,23 @@ pipeline {
         stage('Docker Build') {
             steps {
                 echo 'Building ThreatWatch Docker image'
-                bat 'docker build -t threatwatch-backend:v1 ./backend'
+                bat 'docker build -t preksha2006/threatwatch-backend:v1 ./backend'
             }
         }
 
-              // stage('Trivy Docker Image Scan') {
-        //     steps {
-        //         echo 'Scanning Docker image for vulnerabilities'
-        //         bat '"C:\\Tools\\Trivy\\trivy.exe" image threatwatch-backend:v1'
-        //     }
-        // }
+stage('Docker Hub Push') {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'dockerhub-credentials',
+            usernameVariable: 'DOCKER_USER',
+            passwordVariable: 'DOCKER_TOKEN'
+        )]) {
+            bat 'echo %DOCKER_TOKEN%| docker login -u %DOCKER_USER% --password-stdin'
+            bat 'docker push preksha2006/threatwatch-backend:v1'
+            bat 'docker logout'
+        }
+    }
+}
 
     }
 }
