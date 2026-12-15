@@ -52,6 +52,7 @@ pipeline {
             }
         }
 
+
 stage('Docker Hub Push') {
     steps {
         withCredentials([usernamePassword(
@@ -60,12 +61,18 @@ stage('Docker Hub Push') {
             passwordVariable: 'DOCKER_TOKEN'
         )]) {
             powershell '''
+                Write-Host "Checking Docker credentials..."
+                Write-Host "Docker username: $env:DOCKER_USER"
+                Write-Host "Token length: $($env:DOCKER_TOKEN.Length)"
+
                 $env:DOCKER_TOKEN | docker login -u $env:DOCKER_USER --password-stdin
+
                 if ($LASTEXITCODE -ne 0) {
                     exit $LASTEXITCODE
                 }
 
                 docker push preksha2006/threatwatch-backend:v1
+
                 if ($LASTEXITCODE -ne 0) {
                     docker logout
                     exit $LASTEXITCODE
@@ -76,5 +83,6 @@ stage('Docker Hub Push') {
         }
     }
 }
+
     }
 }
